@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100710">
+<title>apenas para Tori.</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=VT323&display=swap');
+:root{--pink:#ff69c7;--hot:#ff2ebd;--pale:#ffd6ed;--muted:#b77a9f;--bg:#050307;--panel:#100707;--line:#572344}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 15%,#210d20 0%,#0a060d 42%,#030204 100%);color:var(--pale);font-family:'Share Tech Mono',monospace;display:grid;place-items:center;padding:22px;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(to bottom,transparent 0px,rgba(255,105,199,.025) 1px,transparent 3px);opacity:.5}
+body:after{content:"";position:fixed;inset:0;pointer-events:none;box-shadow:inset 0 0 140px #000}
+.shell{width:min(100%,1240px);position:relative;z-index:1;border:1px solid #74345f;background:rgba(8,4,10,.94);box-shadow:0 0 18px #ff2ebd22,inset 0 0 35px #ff2ebd0b;padding:clamp(20px,5vw,42px);min-height:490px}
+.topline{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#b66c9d;font-size:11px;letter-spacing:2px;border-bottom:1px solid #482039;padding-bottom:13px}
+.screen{display:none;animation:appear .45s ease both}.screen.active{display:block}
+@keyframes appear{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+@keyframes revealLeft{from{clip-path:inset(0 100% 0 0);opacity:.35}to{clip-path:inset(0 0 0 0);opacity:1}}
+@keyframes revealHome{from{clip-path:inset(0 100% 0 0);opacity:0;transform:translateX(-10px)}to{clip-path:inset(0 0 0 0);opacity:1;transform:translateX(0)}}
+#home.home-reveal>.home-head{animation:revealHome .85s ease both}
+#home.home-reveal>.divider{animation:revealHome .75s ease .18s both}
+#home.home-reveal>.tabs{animation:revealHome .85s ease .34s both}
+#home.home-reveal>.article.active{animation:revealHome .9s ease .52s both}
+#home.home-reveal>.home-note{animation:revealHome .8s ease .72s both}
+#home.home-reveal .home-identity{animation:revealHome .85s ease .08s both}
+#home.home-reveal .home-description{animation:revealHome .75s ease .2s both}
+.article.reveal-now h2,.article.reveal-now p{animation:revealLeft .8s cubic-bezier(.2,.7,.2,1) both}
+.article.reveal-now p:nth-of-type(2){animation-delay:.08s}.article.reveal-now p:nth-of-type(3){animation-delay:.16s}.article.reveal-now p:nth-of-type(4){animation-delay:.24s}.article.reveal-now p:nth-of-type(5){animation-delay:.32s}.article.reveal-now p:nth-of-type(6){animation-delay:.40s}.article.reveal-now p:nth-of-type(7){animation-delay:.48s}.article.reveal-now p:nth-of-type(8){animation-delay:.56s}.article.reveal-now p:nth-of-type(9){animation-delay:.64s}.article.reveal-now p:nth-of-type(10){animation-delay:.72s}
+.center{text-align:center}.eyebrow{color:var(--muted);font-size:12px;letter-spacing:3px;margin:32px 0 14px}
+h1{font-family:'VT323',monospace;font-size:clamp(44px,10vw,76px);line-height:.9;color:var(--pink);font-weight:400;text-shadow:0 0 8px #ff2ebd,0 0 24px #ff2ebd88;margin:18px 0}
+h2{font-family:'VT323',monospace;font-size:clamp(34px,8vw,48px);font-weight:400;color:var(--pink);text-shadow:0 0 12px #ff2ebd77;margin:30px 0 8px}
+p{line-height:1.8;color:#d6a5c3;font-size:14px}
+.small{font-size:11px;color:#96627f;letter-spacing:1px}
+.prompt{color:#ff8bd4;margin:28px 0 10px;font-size:13px}
+button,.option,input{font:inherit}
+button{cursor:pointer;color:var(--pink);background:#170b18;border:1px solid var(--pink);padding:14px 20px;letter-spacing:2px;transition:.2s;box-shadow:0 0 9px #ff2ebd33}
+button:hover,button:focus-visible{outline:none;background:#3a1031;color:white;box-shadow:0 0 10px var(--hot),0 0 28px #ff2ebd99;text-shadow:0 0 8px white}
+.enter{margin:28px auto 10px;min-width:210px;font-size:17px}
+.enter:hover{transform:scale(1.03)}
+.divider{height:1px;background:linear-gradient(90deg,transparent,#9d3b79,transparent);margin:28px 0}
+.field{width:100%;background:#09050b;border:1px solid #794063;color:#ffd4ec;padding:16px;margin:18px 0 8px;font-size:16px;outline:none}
+.field:focus{border-color:var(--pink);box-shadow:0 0 12px #ff2ebd55}
+.hint{font-size:12px;color:#bd82a5;margin:4px 0 18px}
+.actions{display:flex;justify-content:center;margin-top:18px}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:26px 0}
+.option{padding:17px 10px;min-height:58px}
+.feedback{min-height:26px;text-align:center;color:#ff7cbf;font-size:12px;margin-top:16px}
+.progress{display:flex;gap:6px;margin:24px 0 0}
+.progress span{height:3px;flex:1;background:#32172b}.progress span.done{background:var(--hot);box-shadow:0 0 8px var(--hot)}
+.footer{border-top:1px solid #482039;padding-top:13px;margin-top:30px;display:flex;justify-content:space-between;gap:10px;color:#71415f;font-size:10px;letter-spacing:1px}
+.cursor{display:inline-block;width:8px;height:15px;background:var(--pink);vertical-align:middle;margin-left:5px;animation:blink 1s steps(2,start) infinite}
+@keyframes blink{to{visibility:hidden}}
+/* Área principal, mantendo a identidade visual do acesso */
+.home-head{text-align:left;padding:22px 0 12px}
+.home-identity{display:flex;align-items:center;justify-content:flex-start;gap:clamp(22px,5vw,64px);margin:18px 0}
+.home-heading{min-width:0}
+.home-title{text-align:left;margin:12px 0 10px}
+.home-subtitle{text-align:left}
+.photo-placeholder{flex:0 0 174px;width:174px;height:270px;margin:0}
+.home-description{margin-top:14px}
+@media(max-width:560px){
+ .home-identity{gap:16px}
+ .photo-placeholder{flex-basis:132px;width:132px;height:220px}
+ .photo-placeholder .photo-mark{font-size:44px}
+ .home-title{font-size:clamp(36px,9vw,54px)}
+}
+
+.photo-placeholder{position:relative;width:174px;height:270px;flex:0 0 174px;border:1px solid var(--pink);border-radius:22px;margin:0;display:grid;place-items:center;background:radial-gradient(circle,#35122d,#0a050b 70%);box-shadow:0 0 15px #ff2ebd55,inset 0 0 22px #ff2ebd22;overflow:hidden}
+.photo-placeholder img{width:100%;height:100%;object-fit:contain;display:none;background:#09050b}
+.photo-placeholder .photo-mark{font-family:'VT323';font-size:58px;color:#ff8bd4;text-shadow:0 0 14px #ff2ebd}
+.profile-upload{position:absolute;right:8px;bottom:8px;width:30px;height:30px;border:1px solid var(--pink);border-radius:50%;display:grid;place-items:center;background:#170b18;color:var(--pink);cursor:pointer;font-size:20px;z-index:2}
+.profile-upload input,.photo-upload input{display:none}
+.memory-photo-wrap{min-height:280px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}
+.memory-photo-wrap img{display:none;max-width:min(100%,560px);max-height:70vh;object-fit:contain;border:1px solid var(--pink);box-shadow:0 0 18px #ff2ebd55}
+.photo-upload{display:inline-block;padding:12px 18px;border:1px solid var(--pink);color:var(--pink);background:#170b18;cursor:pointer;letter-spacing:1px;font-size:12px}
+.music-toggle{position:fixed;right:18px;bottom:18px;z-index:10;font-size:11px;padding:10px 12px;background:#170b18ee}
+.home-title{margin:12px 0 5px;color:#ff69c7;text-shadow:0 0 10px #ff2ebd,0 0 28px #ff2ebd88}
+.home-subtitle{margin:0;color:#b77a9f;font-size:12px;letter-spacing:2px}
+.tabs{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin:24px 0}
+.tab{font-size:12px;padding:11px 13px;letter-spacing:1px;flex:1 1 145px}
+.tab.active{background:#451438;color:#fff;box-shadow:0 0 12px #ff2ebd77}
+.article{display:none;border:1px solid #572344;background:rgba(16,9,20,.75);padding:clamp(17px,4vw,28px);margin-top:18px;animation:appear .35s ease both}
+.article.active{display:block}
+.article h2{font-size:38px;margin:0 0 20px}
+.article p{white-space:normal;margin:0 0 15px;line-height:1.9}
+.article p:last-child{margin-bottom:0}
+.article .poem{font-style:normal}
+.article#together{--pink:#ff69c7;--hot:#ff2ebd;--pale:#ffc4e8;--muted:#b77a9f;--line:#572344;border-color:#572344}
+.article#together h2{color:#ff69c7;text-shadow:0 0 12px #ff2ebd77}
+.article#together p{color:#d6a5c3}
+.access-confirmed{color:#fff;text-shadow:0 0 8px #ff69c7,0 0 20px #ff2ebd;font-size:16px}
+.home-note{text-align:center;color:#875371;font-size:11px;margin:24px 0 0}
+@media(max-width:460px){.options{grid-template-columns:1fr}.shell{min-height:530px}.footer{font-size:9px}.tab{flex-basis:100%}}
+</style>
+</head>
+<body>
+<main class="shell">
+  <div class="topline"><span>TORI_ACCESS // PRIVATE</span><span id="clock">SYSTEM ONLINE</span></div>
+
+  <section class="screen active center" id="welcome">
+    <div class="eyebrow">[ CONEXÃO ESTABELECIDA ]</div>
+    <h1>apenas para<br> Tori.</h1>
+    <p>este espaço não foi feito para qualquer pessoa.<br>se você chegou até aqui, talvez seja melhor não continuar.</p>
+    <div class="divider"></div>
+    <button class="enter" onclick="goTo('birth')">NÃO ENTRE</button>
+    <p class="small">clique por sua conta e risco<span class="cursor"></span></p>
+  </section>
+
+  <section class="screen" id="birth">
+    <div class="eyebrow">IDENTIFICAÇÃO // ETAPA 01</div>
+    <h2>teste se você é a Tori</h2>
+    <p class="prompt">> informe sua data de nascimento:</p>
+    <input class="field" id="birthInput" inputmode="numeric" maxlength="10" placeholder="DD/MM/AAAA" autocomplete="off">
+    <div class="actions"><button onclick="checkBirth()">VERIFICAR IDENTIDADE</button></div>
+    <div class="feedback" id="birthFeedback"></div>
+  </section>
+
+  <section class="screen" id="team">
+    <div class="eyebrow">IDENTIFICAÇÃO // ETAPA 02</div>
+    <h2>quantos títulos mundiais o Corinthians tem?</h2>
+    <p class="prompt">> digite sua resposta:</p>
+    <input class="field" id="teamInput" inputmode="numeric" maxlength="2" placeholder="Sua resposta" autocomplete="off">
+    <div class="actions"><button onclick="checkAnswer('team')">VERIFICAR RESPOSTA</button></div>
+    <div class="feedback" id="teamFeedback"></div>
+  </section>
+
+  <section class="screen" id="arcana">
+    <div class="eyebrow">IDENTIFICAÇÃO // ETAPA 03</div>
+    <h2>qual é o número do seu arcano?</h2>
+    <p class="prompt">> digite sua resposta:</p>
+    <input class="field" id="arcanaInput" inputmode="numeric" maxlength="2" placeholder="Sua resposta" autocomplete="off">
+    <div class="actions"><button onclick="checkAnswer('arcana')">VERIFICAR RESPOSTA</button></div>
+    <div class="feedback" id="arcanaFeedback"></div>
+  </section>
+
+  <section class="screen" id="city">
+    <div class="eyebrow">IDENTIFICAÇÃO // ETAPA 04</div>
+    <h2>em qual cidade você mora?</h2>
+    <p class="prompt">> desculpa, tenho que ter certeza de que é você.</p>
+    <div class="options">
+      <button class="option" onclick="choose('city','Fortaleza')">FORTALEZA</button>
+      <button class="option" onclick="choose('city','Juazeiro do Norte')">JUAZEIRO DO NORTE</button>
+      <button class="option" onclick="choose('city','Crato')">CRATO</button>
+      <button class="option" onclick="choose('city','Araripe')">ARARIPE</button>
+    </div>
+    <div class="feedback" id="cityFeedback"></div>
+  </section>
+
+  <section class="screen center" id="success">
+    <div class="eyebrow">VERIFICAÇÃO CONCLUÍDA</div>
+    <h1>acesso<br>liberado.</h1>
+    <p class="access-confirmed">identidade confirmada, Tori.<br>pode entrar.</p>
+    <div class="divider"></div>
+    <p class="small">o restante deste pequeno universo está sendo preparado.</p>
+    <button class="enter" onclick="enterSite()">ENTRAR NO SITE</button>
+  </section>
+
+  <section class="screen" id="home">
+    <div class="home-head">
+      <div class="eyebrow">BEM-VINDA AO MEU UNIVERSO // YURE.exe</div>
+      <div class="home-identity">
+        <div class="home-heading">
+          <h1 class="home-title">um pouco de mim.</h1>
+          <p class="home-subtitle">ARQUIVOS PESSOAIS // ACESSO CONCEDIDO</p>
+        </div>
+        <div class="photo-placeholder" aria-label="Espaço reservado para a selfie do Yure">
+          <span class="photo-mark">Y.</span>
+          <img id="profilePhoto" alt="Selfie do Yure">
+          <label class="profile-upload" title="Adicionar selfie">＋<input type="file" accept="image/*" onchange="loadPhoto(event, 'profilePhoto')"></label>
+        </div>
+      </div>
+      <p class="home-description">algumas partes minhas, reunidas em pequenos arquivos para você.</p>
+    </div>
+    <div class="divider"></div>
+    <div class="tabs" role="tablist" aria-label="Textos">
+      <button class="tab active" onclick="openArticle('intro',this)">01 // Antes de me conhecer...</button>
+      <button class="tab" onclick="openArticle('about',this)">02 // Pouco sobre mim...</button>
+      <button class="tab" onclick="openArticle('reflection',this)">03 // ainda em branco</button>
+      <button class="tab" onclick="openArticle('interests',this)">04 // ainda em branco</button>
+      <button class="tab" onclick="openArticle('together',this)">05 // Pequenos encontros, grandes descobertas...</button>
+    </div>
+
+    <article class="article active" id="intro">
+      <h2>Antes de me conhecer...</h2>
+      <p>Acho que nunca fui muito bom em falar sobre mim.</p>
+      <p>Às vezes tenho a impressão de que sou uma pessoa com muitas coisas na cabeça, mas poucas palavras para explicar tudo isso. Posso parecer quieto na maioria das vezes, distante ou até um pouco difícil de entender, mas existe muito mais acontecendo aqui dentro do que costumo demonstrar.</p>
+      <p>Gosto de observar, conhecer detalhes e descobrir pequenas coisas sobre as pessoas. Tenho meus gostos peculiares, minhas fases, meus defeitos e alguns sonhos que ainda estou tentando tirar do papel.</p>
+      <p>Não sou alguém que se revela completamente de primeira. Talvez precise de tempo, confiança e das conversas certas.</p>
+      <p>Então, se você chegou até aqui, resolvi deixar algumas pequenas partes minhas espalhadas por estas páginas.</p>
+      <p>Talvez assim você consiga conhecer um pouquinho melhor quem está do outro lado da tela.</p>
+    </article>
+
+    <article class="article" id="about">
+      <h2>Pouco sobre mim...</h2>
+      <p>Acho curioso como alguém pode ser tão conhecido por tantas pessoas e, ao mesmo tempo, ser desconhecido em tantos detalhes.</p>
+      <p>Talvez essa seja uma das melhores maneiras de começar a falar sobre mim.</p>
+      <p>Nunca consegui me encaixar completamente em uma única definição. Não sou exatamente introvertido, tampouco extrovertido. Tenho um pouco dos dois. Posso ser bastante comunicativo, fazer brincadeiras e conversar por horas seguidas. Em outros momentos, prefiro apenas observar, ficar nos meus próprios pensamentos e deixar que eles me levem para lugares que nem sempre sei explicar.</p>
+      <p>Acho que existe uma diferença entre gostar da companhia das pessoas e permitir que elas realmente se aproximem de você. Conheço muita gente, sou rodeado de amizades e, de alguma forma, acabei me tornando alguém que várias pessoas conhecem mesmo sem nunca terem conversado comigo. Mas, quando se trata de confiança, meu círculo é bem menor. Não é todo mundo que conhece meus pensamentos, meus defeitos ou aquilo que guardo quando as brincadeiras terminam.</p>
+      <p>Tenho a impressão de que minha cabeça nunca fica completamente em silêncio. Às vezes, me perco em pensamentos, analiso situações mais do que deveria, crio possibilidades, questiono coisas e acabo preso em pequenas paranoias que talvez só existam dentro de mim. É como se uma parte minha estivesse sempre tentando entender alguma coisa, mesmo quando não existe necessariamente uma resposta para encontrar.</p>
+      <p>E talvez eu ainda esteja tentando entender a mim mesmo.</p>
+      <p>Não sei se sou uma pessoa difícil de decifrar ou se simplesmente existem partes minhas que nem eu conheço direito. Há sentimentos que não consigo traduzir, pensamentos que não compartilho e versões de mim que aparecem dependendo de quem está por perto. Nem sempre sou distante. Às vezes, só não sei muito bem como deixar alguém enxergar o que acontece aqui dentro.</p>
+      <p>E claro, também tenho meu lado que não é tão comportado assim. Gosto de provocar, brincar, ter conversas mais maliciosas e, dependendo da intimidade e com quem estou conversando, posso ser safado até demais. Acho que tenho um espírito meio capeta, principalmente quando bebo. Nem sempre sou esse garoto cheio de pensamentos profundos, já me meti em tantas loucuras que slk.</p>
+      <p>Também acho curioso a maneira como as pessoas costumam me enxergar. Já ouvi inúmeros comentários sobre minha aparência, meu estilo e como eu pareço muito novo pela minha idade. Quase sempre aparece alguém perguntando se sou asiático ou dizendo que tenho a aparência de alguém que saiu diretamente de um dorama ou de algum universo de K-pop.</p>
+      <p>E por mais que eu receba elogios e saiba que sou admirado por algumas pessoas, nem sempre consigo me enxergar da mesma maneira. Às vezes, olho para mim e não encontro exatamente aquilo que os outros dizem ver. É como se a imagem que tenho de mim mesmo nem sempre acompanhasse a imagem que existe na cabeça das outras pessoas.</p>
+      <p>Se existe algo que aprendi sobre mim, é que quantidade nunca significou profundidade quando se trata de relações. Posso estar cercado de gente, mas são poucas as pessoas que realmente ocupam um lugar importante na minha vida.</p>
+      <p>Uma delas é o Victor. Nossa amizade começou em 2021 no ensino médio e, com o tempo, deixou de ser apenas uma amizade para se tornar algo parecido com uma irmandade. Temos personalidades, gostos e até algumas manias muito semelhantes. Compartilhamos nossas nerdices, e até uma preferência quase inexplicável por comidas com azeite de oliva. Foi ele quem me apresentou League of Legends, e acabamos construindo muitas histórias.</p>
+      <p>Mas não é sobre gostos em comum que essa amizade se sustenta. É sobre saber que existe alguém com quem posso contar, assim como ele também pode contar comigo, até nos piores momentos. É sobre crescer, ajudar um ao outro e ter a liberdade de transformar qualquer encontro em uma completa bagunça. Existem pessoas que passam pela nossa vida e existem aquelas que, de alguma forma, se tornam parte dela. Ele é uma dessas pessoas.</p>
+      <p>Talvez eu também seja alguém que sente mais do que demonstra. Não costumo entregar meus sentimentos de maneira tão fácil, e isso não significa que eles não existam. Ao contrário, eu sinto até demais. Apenas aprendi que nem todo mundo precisa conhecer todas as minhas partes. Algumas coisas precisam de tempo, convivência e confiança.</p>
+      <p>Nas relações, sejam elas de amizade ou amorosas, já vivi experiências que mudaram um pouco a maneira como enxergo as coisas. Também passei por relações que exigiram mais de mim do que eu imaginava. Já precisei aceitar finais que não estavam nos meus planos e aprendi que nem sempre gostar de alguém é suficiente para fazer uma relação dar certo. A comunicação é a base pra tudo.</p>
+      <p>Se eu tivesse que me definir, provavelmente não conseguiria fazer isso em poucas palavras. Então, talvez seja isso que eu gostaria que você soubesse de mim. E, provavelmente, nem tudo o que eu queira falar caberia em um único site.</p>
+    </article>
+
+    <article class="article" id="reflection">
+      <h2>ainda em branco</h2>
+    </article>
+
+    <article class="article" id="interests">
+      <h2>ainda em branco</h2>
+    </article>
+
+    <article class="article" id="together">
+      <h2>Pequenos encontros, grandes descobertas...</h2>
+      <p>Às vezes, acho curioso como pessoas que antes eram completamente desconhecidas acabam encontrando espaço em nossos dias de maneiras tão inesperadas.</p>
+      <p>Nossa história começou de um jeito simples, em meio a um encontro e uma foto. Eu não imaginava que um dia isso renderia tantas conversas e pequenas descobertas.</p>
+      <p>Gostei muito de te conhecer e gosto muito de conversar com você. Sei que ainda existem muitas coisas que não conheço, mas acredito que conhecer alguém é justamente isso... descobrir aos poucos, sem pressa e sem precisar saber tudo de uma vez.</p>
+      <p>Também queria agradecer por ter confiado em mim a ponto de compartilhar aquele site, algo tão pessoal. Sei que algumas lembranças e sentimentos não são fáceis de dividir, então valorizo muito você ter me permitido conhecer um pedacinho desse seu mundo.</p>
+      <p>Talvez seja isso que eu ache mais interessante nas conexões: perceber que, aos poucos, duas pessoas podem compartilhar partes de si que não costumam mostrar a qualquer um.</p>
+      <p>E te digo mais... por mais que eu pareça estranho, ou sla, fiz esse site porque sou sentimental e quero guardar tudo em um cantinho. Se caso você não tenha gostado do site, pode me falar que eu deleto e derrubo ele, tá? Não vou ficar com raiva, você tem o direito de não gostar. E lembre-se de que eu estou sempre aqui para conversar sobre qualquer coisa.</p>
+      <p>Mesmo com tantos quilômetros entre nós, fico feliz pelas conversas, pelas risadas e por tudo que ainda podemos descobrir. Afinal, quem sabe um dia a gente não se encontra por aí de novo.</p>
+    </article>
+    <p class="home-note">[ FIM DOS ARQUIVOS DISPONÍVEIS // NOVAS MEMÓRIAS EM CONSTRUÇÃO ]</p>
+  </section>
+
+  <button class="music-toggle" id="musicToggle" onclick="toggleMusic()" style="display:none">♫ SOM: LIGAR</button>
+  <div class="progress" id="progress" aria-label="Progresso"><span id="p1"></span><span id="p2"></span><span id="p3"></span><span id="p4"></span></div>
+  <div class="footer"><span>ENCRYPTED SESSION</span><span>DO NOT SHARE ACCESS</span></div>
+</main>
+<script>
+const steps=['birth','team','arcana','city','success'];
+function goTo(id){
+ document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ const index=steps.indexOf(id);
+ document.getElementById('progress').style.display=id==='home'?'none':'flex';
+ for(let i=1;i<=4;i++) document.getElementById('p'+i).classList.toggle('done',i<=index);
+}
+function wrong(id){const el=document.getElementById(id+'Feedback');el.textContent='[ ACESSO NEGADO ] identidade não confirmada. tente novamente.';}
+function choose(type,value){
+  const correct={city:'Araripe'};
+  if(value===correct[type]) goTo('success');
+  else wrong(type);
+}
+function checkAnswer(type){
+  const correct={team:'2',arcana:'19'};
+  const input=document.getElementById(type+'Input');
+  const value=input.value.trim().replace(/\\s+/g,'');
+  if(value===correct[type]) goTo(type==='team'?'arcana':'city');
+  else wrong(type);
+}
+function checkBirth(){
+ const value=document.getElementById('birthInput').value.trim();
+ if(value==='08/05/2004') goTo('team'); else wrong('birth');
+}
+let audioCtx=null, musicNodes=[], musicOn=false, musicTimer=null;
+function startAmbientMusic(){
+ if(musicOn) return;
+ const AC=window.AudioContext||window.webkitAudioContext;
+ if(!AC) return;
+ audioCtx=audioCtx||new AC();
+ if(audioCtx.state==='suspended') audioCtx.resume();
+ const master=audioCtx.createGain(); master.gain.value=0.035; master.connect(audioCtx.destination);
+ const notes=[110,164.81,220,164.81,130.81,196,261.63,196]; let step=0;
+ function playNote(){
+   if(!musicOn) return;
+   const now=audioCtx.currentTime, osc=audioCtx.createOscillator(), gain=audioCtx.createGain();
+   osc.type='sine'; osc.frequency.value=notes[step%notes.length];
+   gain.gain.setValueAtTime(0.0001,now); gain.gain.exponentialRampToValueAtTime(0.28,now+0.8); gain.gain.exponentialRampToValueAtTime(0.0001,now+3.8);
+   osc.connect(gain); gain.connect(master); osc.start(now); osc.stop(now+4); musicNodes.push(osc); step++;
+ }
+ musicOn=true; playNote(); musicTimer=setInterval(playNote,2200);
+ document.getElementById('musicToggle').textContent='♫ SOM: DESLIGAR';
+}
+function stopAmbientMusic(){musicOn=false;if(musicTimer)clearInterval(musicTimer);musicTimer=null;document.getElementById('musicToggle').textContent='♫ SOM: LIGAR';}
+function toggleMusic(){if(musicOn)stopAmbientMusic();else startAmbientMusic();}
+function loadPhoto(event,id){const file=event.target.files&&event.target.files[0];if(!file)return;const reader=new FileReader();reader.onload=()=>{const img=document.getElementById(id);img.src=reader.result;img.style.display='block';if(id==='profilePhoto'){const mark=document.querySelector('.photo-mark');if(mark)mark.style.display='none';}};reader.readAsDataURL(file);}
+function enterSite(){goTo('home');const home=document.getElementById('home');home.classList.remove('home-reveal');void home.offsetWidth;home.classList.add('home-reveal');document.getElementById('musicToggle').style.display='block';startAmbientMusic();const first=document.querySelector('.article.active');if(first){first.classList.remove('reveal-now');void first.offsetWidth;first.classList.add('reveal-now');}}
+function openArticle(id,button){
+ document.querySelectorAll('.article').forEach(a=>a.classList.remove('active'));
+ const article=document.getElementById(id);
+ article.classList.add('active'); article.classList.remove('reveal-now'); void article.offsetWidth; article.classList.add('reveal-now');
+ document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+ button.classList.add('active');
+}
+document.getElementById('birthInput').addEventListener('input',e=>{
+ let v=e.target.value.replace(/\D/g,'').slice(0,8);
+ if(v.length>4)v=v.slice(0,2)+'/'+v.slice(2,4)+'/'+v.slice(4);
+ else if(v.length>2)v=v.slice(0,2)+'/'+v.slice(2);
+ e.target.value=v;
+});
+document.getElementById('birthInput').addEventListener('keydown',e=>{if(e.key==='Enter')checkBirth()});
+['team','arcana'].forEach(type=>{
+ const input=document.getElementById(type+'Input');
+ input.addEventListener('keydown',e=>{if(e.key==='Enter')checkAnswer(type)});
+});
+</script>
+</body>
+</html>
